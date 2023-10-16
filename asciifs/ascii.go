@@ -7,7 +7,7 @@ import (
 )
 
 // Fonction pour formater le texte avec des sauts de ligne "\n"
-func Alaligne(text string) {
+/* func Alaligne(text string) {
 	if len(text) == 0 {
 		os.Exit(0)
 	}
@@ -38,7 +38,7 @@ func Alaligne(text string) {
 		}
 	}
 }
-
+ */
 // Fonction pour lire les fichiers de bannière et les stocker dans une map
 func Read(file string) (map[rune][]string, error) {
 	input, err := os.ReadFile(file)
@@ -77,11 +77,6 @@ func PrintArt(s string, tab map[rune][]string, result *string) {
 	lines := strings.Split(s, "\n")
 
 	for _, line := range lines {
-
-		if line == "" {
-			*result += "\n"
-			continue
-		}
 		ma := []rune(s)
 		if len(ma) != len(s) {
 			*result += "les caracteres speciaux ne sont prises en compte"
@@ -91,7 +86,11 @@ func PrintArt(s string, tab map[rune][]string, result *string) {
 		for i := 0; i < 8; i++ {
 			// Parcourir chaque ligne du caractère
 			for x := 0; x < len(line); x++ {
-				*result += tab[rune(line[x])][i]
+				if i < len(tab[rune(line[x])]) {
+					*result += tab[rune(line[x])][i]
+				} else {
+					*result += " "
+				}
 			}
 			*result += "\n"
 

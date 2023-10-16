@@ -33,7 +33,7 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	banner := r.FormValue("banner")
 
 	// Utiliser la fonction Alaligne pour formater le texte si nécessaire
-	asciifs.Alaligne(text)
+	//asciifs.Alaligne(text)
 
 	// Utiliser la fonction Read pour lire le fichier de la bannière correspondante
 	dict, err := asciifs.Read(banner + ".txt")
