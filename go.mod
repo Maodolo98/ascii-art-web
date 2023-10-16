@@ -1,3 +1,3 @@
-module v2
+module ascii-art-web
 
 go 1.19

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ASCII Art Generator</title>
+</head>
+<body>
+	<h1>ASCII Art Generator</h1>
+	<form action="/ascii-art" method="POST">
+		<textarea name="text" rows="5" cols="40" placeholder="Entrez votre texte ici" required></textarea>
+		<br>
+		<input type="radio" name="banner" value="standard" checked> Standard
+		<input type="radio" name="banner" value="shadow"> Shadow
+		<input type="radio" name="banner" value="thinkertoy"> ThinkerToy
+		<br>
+		<input type="submit" value="Générer ASCII Art">
+	</form>
+	{{if .Result}}
+	<h2>Résultat:</h2>
+	<pre>{{.Result}}</pre>
+	{{end}}
+</body>
+</html>
+
