@@ -6,6 +6,10 @@ import (
 )
 
 func main() {
+	// Créez un gestionnaire de fichiers statiques pour le répertoire "static".
+	staticHandler := http.FileServer(http.Dir("static"))
+
+	http.Handle("/static/", http.StripPrefix("/static/", staticHandler))
 	http.HandleFunc("/", HomePageHandler)
 	http.HandleFunc("/ascii-art", AsciiArtHandler)
 
