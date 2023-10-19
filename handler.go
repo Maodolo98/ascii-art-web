@@ -6,7 +6,23 @@ import (
 	"net/http"
 )
 
+// Data is a struct that will be sent as a respond
+type Data struct {
+	Output    string
+	ErrorNum  int
+	ErrorText string
+}
+
 func HomePageHandler(w http.ResponseWriter, r *http.Request) {
+
+	d := Data{}
+
+	if r.URL.Path != "/" {
+		d.ErrorNum = 404
+		d.ErrorText = "Page Not Found"
+		errorHandler(w, r, d)
+		return
+	}
 
 	// Compiler le modèle HTML
 	t, err := template.ParseFiles("./htmltemplate/index.html")
@@ -29,6 +45,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 
 func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	// Récupérer les données du texte et de la bannière à partir du formulaire POST
+
 	text := r.FormValue("text")
 	banner := r.FormValue("banner")
 
@@ -51,16 +68,44 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	data := map[string]interface{}{
 		"Result": result,
 	}
+	d := Data{}
+	if result == "" {
+		d.ErrorNum = 400
+		d.ErrorText = "bad request"
+		errorHandler(w, r, d) 
+		return
+	}
 	// Compiler le modèle HTML
 	tmpl, err := template.ParseFiles("./htmltemplate/index.html")
 	if err != nil {
-		http.Error(w, "Erreur lors de la génération de la page", http.StatusInternalServerError)
+		d.ErrorNum = 500
+		d.ErrorText = "internal server error"
+		errorHandler(w, r, d) 
+		//http.Error(w, "Erreur lors de la génération de la page", http.StatusInternalServerError)
 		return
 	}
 
 	// Exécuter le modèle HTML en utilisant les données et écrire la réponse HTTP
 	err = tmpl.Execute(w, data)
 	if err != nil {
+		d.ErrorNum = 500
+		d.ErrorText = "internal server error"
+		errorHandler(w, r, d) 
+		//http.Error(w, "Erreur lors de l'écriture de la réponse", http.StatusInternalServerError)
+		return
+	}
+}
+
+func errorHandler(w http.ResponseWriter, r *http.Request, d Data) {
+	// Compiler le modèle HTML
+	t, err := template.ParseFiles("./htmltemplate/error.html")
+	if err != nil {
+		http.Error(w, "Erreur lors de la génération de", http.StatusInternalServerError)
+		return
+	}
+
+	// Exécuter le modèle HTML en utilisant les données et écrire la réponse HTTP
+	if err := t.Execute(w, d); err != nil {
 		http.Error(w, "Erreur lors de l'écriture de la réponse", http.StatusInternalServerError)
 		return
 	}

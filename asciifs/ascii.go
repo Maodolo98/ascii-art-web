@@ -79,7 +79,7 @@ func PrintArt(s string, tab map[rune][]string, result *string) {
 	for _, line := range lines {
 		ma := []rune(s)
 		if len(ma) != len(s) {
-			*result += "les caracteres speciaux ne sont prises en compte"
+			*result += ""
 			return
 		}
 		// Parcourir chaque ligne de la map avec une taille maximale de 8
