@@ -8,7 +8,7 @@ import (
 
 // Fonction pour lire les fichiers de bannière et les stocker dans une map
 func Read(file string) (map[rune][]string, error) {
-	input, err := os.ReadFile(file)
+	input, err := os.ReadFile("utils/" + file)
 	if err != nil {
 		return nil, fmt.Errorf("erreur de lecture %v", err)
 	}

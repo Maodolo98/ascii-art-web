@@ -8,7 +8,7 @@ body {
     padding: 0;
     width: 100%;
     height: 500px; /* Vous pouvez ajuster la hauteur selon vos besoins */
-    background-image: url('B2TH73z.png');
+   /*   background-image: url('B2TH73z.png');*/
     background-size: cover; /* Redimensionne l'image pour remplir le conteneur */
     background-position: center; /* Centre l'image dans le conteneur */
 }
