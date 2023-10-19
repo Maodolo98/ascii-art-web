@@ -20,6 +20,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		d.ErrorNum = 404
 		d.ErrorText = "Page Not Found"
+		w.WriteHeader(404)
 		errorHandler(w, r, d)
 		return
 	}
@@ -49,14 +50,16 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("text")
 	banner := r.FormValue("banner")
 
-	// Utiliser la fonction Alaligne pour formater le texte si nécessaire
-	//asciifs.Alaligne(text)
-
+	d := Data{}
 	// Utiliser la fonction Read pour lire le fichier de la bannière correspondante
 	dict, err := asciifs.Read(banner + ".txt")
 	if err != nil {
 		// Gérer l'erreur ici (par exemple, renvoyer un message d'erreur à l'utilisateur)
-		http.Error(w, "Erreur lors de la lecture de la bannière", http.StatusInternalServerError)
+		d.ErrorNum = 500
+		d.ErrorText = "internal server error"
+		w.WriteHeader(500)
+		errorHandler(w, r, d)
+		//http.Error(w, "Erreur lors de la lecture de la bannière", http.StatusInternalServerError)
 		return
 	}
 
@@ -68,11 +71,12 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	data := map[string]interface{}{
 		"Result": result,
 	}
-	d := Data{}
+
 	if result == "" {
 		d.ErrorNum = 400
 		d.ErrorText = "bad request"
-		errorHandler(w, r, d) 
+		w.WriteHeader(400)
+		errorHandler(w, r, d)
 		return
 	}
 	// Compiler le modèle HTML
@@ -80,7 +84,8 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		d.ErrorNum = 500
 		d.ErrorText = "internal server error"
-		errorHandler(w, r, d) 
+		w.WriteHeader(500)
+		errorHandler(w, r, d)
 		//http.Error(w, "Erreur lors de la génération de la page", http.StatusInternalServerError)
 		return
 	}
@@ -90,7 +95,8 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		d.ErrorNum = 500
 		d.ErrorText = "internal server error"
-		errorHandler(w, r, d) 
+		w.WriteHeader(500)
+		errorHandler(w, r, d)
 		//http.Error(w, "Erreur lors de l'écriture de la réponse", http.StatusInternalServerError)
 		return
 	}

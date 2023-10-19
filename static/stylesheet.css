@@ -2,18 +2,18 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(to bottom, #00aadd, #ff9900);
+    background: linear-gradient(to bottom, #9ff0f0, #c2ccb2);
     text-align: center;
     margin: 0;
     padding: 0;
 }
+
 
 h1 {
     color: #333;
 }
 
 form {
-    background: linear-gradient(to bottom, #00aadd, #ff9900);
     border-radius: 8px;
     padding: 20px;
     margin: 20px auto;
@@ -36,7 +36,7 @@ select {
 }
 
 input[type="submit"] {
-    background-color: #007BFF;
+   
     color: #d63d3d;
     border: none;
     padding: 10px 20px;
@@ -53,11 +53,15 @@ h2 {
     margin-top: 20px;
 }
 
-pre {
-    background: linear-gradient(to bottom, #00aadd, #ff9900);
+.pre {
+    margin: auto;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    white-space: pre-wrap;
+    max-width: 700px;
+    box-sizing: border-box;
 }
 
+pre {
+    overflow: auto;
+}

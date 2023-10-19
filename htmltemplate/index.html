@@ -3,11 +3,13 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>ASCII Art Generator</title>
+	<title>ASCII Art WEB</title>
 	<link href="./static/stylesheet.css" rel="stylesheet"/>
 </head>
 <body>
+
 	<h1>ASCII Art Generator</h1>
+	
 	<form action="/ascii-art" method="POST">
 		<textarea name="text" rows="5" cols="40" placeholder="Entrez votre texte ici" required></textarea>
 		<br> <br>
@@ -27,7 +29,9 @@
 	</form>
 	{{if .Result}}
 	<h2>Résultat:</h2>
-	<pre>{{.Result}}</pre>
+	<div class="pre">
+		<pre>{{.Result}}</pre>
+	</div>
 	{{end}}
 </body>
 </html>
