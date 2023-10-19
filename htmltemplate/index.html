@@ -7,32 +7,35 @@
 	<link href="./static/stylesheet.css" rel="stylesheet"/>
 </head>
 <body>
-
-	<h1>ASCII Art Generator</h1>
+	<div class="back">
+		<h1>ASCII Art Generator</h1>
 	
-	<form action="/ascii-art" method="POST">
-		<textarea name="text" rows="5" cols="40" placeholder="Entrez votre texte ici" required></textarea>
+		<form action="/ascii-art" method="POST">
+			<textarea name="text" rows="5" cols="40" placeholder="Entrez votre texte ici" required></textarea>
+			<br> <br>
+			<select name="banner" class="cursor">.html
+				<option value="standard">Standard</option>
+				<option value="thinkertoy">Thinkertoy</option>
+				<option value="shadow">Shadow</option>
+			</select>
 		<br> <br>
-        <select name="banner" class="cursor">.html
-            <option value="standard">Standard</option>
-            <option value="thinkertoy">Thinkertoy</option>
-            <option value="shadow">Shadow</option>
-        </select>
-    <br> <br>
-		<!--<br>
-		<input type="radio" name="banner" value="standard" checked> Standard
-		<input type="radio" name="banner" value="shadow"> Shadow
-		<input type="radio" name="banner" value="thinkertoy"> ThinkerToy
-		<br>-->
-		<input type="submit" value="Générer ASCII Art"> 
-		
-	</form>
-	{{if .Result}}
-	<h2>Résultat:</h2>
-	<div class="pre">
-		<pre>{{.Result}}</pre>
+			<!--<br>
+			<input type="radio" name="banner" value="standard" checked> Standard
+			<input type="radio" name="banner" value="shadow"> Shadow
+			<input type="radio" name="banner" value="thinkertoy"> ThinkerToy
+			<br>-->
+			<input type="submit" value="Générer ASCII Art"> 
+			
+		</form>
+		{{if .Result}}
+		<h2>Résultat:</h2>
+		<div class="pre">
+			<pre>{{.Result}}</pre>
+		</div>
+		{{end}}
 	</div>
-	{{end}}
+
+
 </body>
 </html>
 
